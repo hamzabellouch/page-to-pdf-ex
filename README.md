@@ -2,7 +2,7 @@
 
 A modern, lightweight, and high-performance browser extension that converts any webpage into a real, authentic PDF document while preserving your exact window size, responsive layout, and live light/dark appearance—featuring dual conversion modes (As on screen vs Custom paper), smart full-page pagination (single continuous strip or multi-page split by viewport height), DevTools-powered native vector printing without rasterization blur, instant keyboard shortcut (`Alt+Shift+P`), pre-conversion lazy loading, and customizable print options with 100% client-side privacy.
 
-<img width="2752" height="1536" alt="Page to PDF" src="https://github.com/user-attachments/assets/ba6ab128-0c13-4071-a967-5ddcb9f8fa1f" />
+<img width="2730" height="1536" alt="Gemini_Generated_Image_l2jianl2jianl2ji" src="https://github.com/user-attachments/assets/c0b41e06-45e8-4d94-a925-7600418ef3a1" />
 
 Compatible with all major browsers: **Chrome, Brave, Edge, Opera, Vivaldi (Chromium-based)** and **Mozilla Firefox (and Zen Browser / LibreWolf)**.
 
