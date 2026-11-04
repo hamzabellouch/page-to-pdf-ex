@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Page to PDF",
+  "version": "1.0.0",
+  "description": "Convert the current page to a real PDF that keeps your window size and light/dark appearance.",
+  "permissions": ["activeTab", "debugger", "downloads", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Page to PDF",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Open the Page to PDF popup"
+    }
+  }
+}

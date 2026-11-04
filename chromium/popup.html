@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Page to PDF</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="Page to PDF" class="header-icon" width="24" height="24">
+    <h1>Page to PDF</h1>
+  </div>
+
+  <div class="seg" id="modeSeg" role="group" aria-label="Page mode">
+    <button type="button" id="modeScreen" data-mode="screen" aria-pressed="true">As on screen</button>
+    <button type="button" id="modePaper" data-mode="paper" aria-pressed="false">Custom paper</button>
+  </div>
+  <p id="modeHint" class="hint"></p>
+
+  <fieldset id="paperOptions">
+    <label>Paper size
+      <select id="paper">
+        <option value="A4">A4</option>
+        <option value="Letter">Letter</option>
+        <option value="A3">A3</option>
+        <option value="Legal">Legal</option>
+      </select>
+    </label>
+
+    <label>Scale: <output id="scaleOut">100</output>%
+      <input type="range" id="scale" min="30" max="150" step="5" value="100">
+    </label>
+
+    <label class="check"><input type="checkbox" id="landscape"> Landscape</label>
+    <label class="check"><input type="checkbox" id="background" checked> Print backgrounds and colors</label>
+    <label class="check"><input type="checkbox" id="headerFooter"> Header and footer (title, URL, page numbers)</label>
+    <label class="check"><input type="checkbox" id="printStyles"> Use the site's print stylesheet</label>
+  </fieldset>
+
+  <label class="check" id="lazyRow"><input type="checkbox" id="loadLazy" checked> Load lazy content before converting</label>
+
+  <div id="screenOptions">
+    <label class="check opt"><input type="radio" name="capture" value="full" checked>
+      <span>Full page<span class="sub">The whole page, top to bottom.</span></span>
+    </label>
+    <div id="fullPageSubOptions" class="sub-group">
+      <label class="check sub-opt"><input type="radio" name="pageSplit" value="single" checked>
+        <span>Single page<span class="sub">The whole page on one continuous PDF page.</span></span>
+      </label>
+      <label class="check sub-opt"><input type="radio" name="pageSplit" value="multi">
+        <span>Multiple pages<span class="sub">Split into multiple pages by screen height.</span></span>
+      </label>
+    </div>
+    <label class="check opt"><input type="radio" name="capture" value="visible">
+      <span>Visible area<span class="sub">Only the part currently showing in your window.</span></span>
+    </label>
+  </div>
+  <label class="check"><input type="checkbox" id="saveAs"> Ask where to save</label>
+
+  <button id="go">Convert to PDF</button>
+  <p id="status" role="status"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

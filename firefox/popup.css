@@ -1,0 +1,36 @@
+:root { color-scheme: light dark; --accent: #e5252a; }
+body { width: 300px; margin: 0; padding: 14px; font: 14px/1.5 system-ui, "Segoe UI", Tahoma, sans-serif; }
+.header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.header-icon { width: 24px; height: 24px; flex-shrink: 0; }
+.header h1, h1 { font-size: 16px; margin: 0; }
+label { display: block; margin-bottom: 10px; }
+label.check { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+select, input[type=range] { width: 100%; margin-top: 4px; box-sizing: border-box; }
+button { width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 8px;
+         background: var(--accent); color: #fff; font-size: 15px; cursor: pointer; }
+button:disabled { opacity: .6; cursor: progress; }
+#status { min-height: 1.4em; margin: 8px 0 0; font-size: 13px; }
+#status.error { color: #dc2626; }
+#status.ok { color: #16a34a; }
+
+fieldset { border: 0; padding: 0; margin: 8px 0 0; }
+
+.seg { display: flex; padding: 3px; margin-bottom: 8px; border-radius: 999px;
+       background: color-mix(in srgb, currentColor 14%, transparent); }
+.seg button { flex: 1; width: auto; margin: 0; padding: 7px 8px; border-radius: 999px;
+              background: transparent; color: inherit; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.hint { margin: 0 0 12px; font-size: 12px; opacity: .7; }
+[hidden] { display: none !important; }
+
+#go { display: block; width: auto; margin: 14px auto 0; padding: 9px 26px; border-radius: 999px; }
+
+label.opt { align-items: flex-start; margin-bottom: 8px; }
+label.opt input { margin-top: 3px; }
+.sub-group { margin: 2px 0 10px 22px; padding: 8px 10px; border-left: 2px solid var(--accent);
+             background: color-mix(in srgb, currentColor 4%, transparent); border-radius: 0 6px 6px 0;
+             display: flex; flex-direction: column; gap: 8px; }
+label.sub-opt { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 0; cursor: pointer; font-size: 13px; }
+label.sub-opt input { margin-top: 3px; }
+label.sub-opt .sub { display: block; font-size: 11px; opacity: .7; }
+.sub { display: block; font-size: 12px; opacity: .7; }
