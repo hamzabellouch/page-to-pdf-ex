@@ -25,8 +25,8 @@ Compatible with all major browsers: **Chrome, Brave, Edge, Opera, Vivaldi (Chrom
   - Automatically scrolls through the page prior to conversion to trigger lazy-loaded images, dynamic components, and web fonts, with built-in infinite-scroll loop protection (`maxSteps` cap).
 - **Sleek Modern Popup Interface:**
   - Clean segmented control for instant mode switching, live scale percentage output, brand PDF red accents (`#e5252a`), custom logo header, and instant keyboard shortcut (`Alt+Shift+P`).
-- **Download Management & "Ask Where to Save":**
-  - Instant file download with sanitized page title filenames, plus an optional "Ask where to save" prompt in Chromium.
+- **Download Management:**
+  - Instant file download with sanitized page title filenames.
 - **Dual Browser Architecture (MV3):**
   - **Chromium:** Manifest V3 background service worker, `chrome.debugger` API, `activeTab`, `downloads`, and `storage`.
   - **Mozilla Firefox:** Manifest V3 background script, `browser.tabs.saveAsPDF`, `scripting`, `storage`, and Gecko ID (`page-to-pdf@tkno`).
@@ -132,7 +132,7 @@ firefox/
 3. **Lazy Content Loading:**
    - Keep "Load lazy content before converting" checked to ensure dynamic images and off-screen components are loaded prior to conversion.
 4. **Converting to PDF:**
-   - Click **Convert to PDF** (or check "Ask where to save" if you prefer a file dialog prompt).
+   - Click **Convert to PDF**.
    - Your authentic PDF document will be generated and saved to your computer immediately.
 
 

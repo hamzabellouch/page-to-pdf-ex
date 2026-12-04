@@ -10,7 +10,11 @@ const PAPER = {
 const send = (target, method, params) => chrome.debugger.sendCommand(target, method, params);
 
 function sanitize(name) {
-  const clean = (name || "page").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim().slice(0, 100);
+  const clean = (name || "page")
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_")
+    .trim()
+    .slice(0, 100)
+    .replace(/^[.\s]+|[.\s]+$/g, "");
   return clean || "page";
 }
 
@@ -29,30 +33,36 @@ async function convertTab(tabId, opts) {
     attached = true;
     await send(target, "Page.enable");
 
-    const evalJs = async (expression) =>
-      (await send(target, "Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.value;
+    const evalJs = async (expression) => {
+      const res = await send(target, "Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+      if (res.exceptionDetails) {
+        throw new Error(res.exceptionDetails.exception?.description || res.exceptionDetails.text || "Page script failed.");
+      }
+      return res.result.value;
+    };
 
     // 1) Detect the current appearance (dark / light) so the PDF matches what the user sees
     const isDark = await evalJs(`matchMedia("(prefers-color-scheme: dark)").matches`);
 
     // 2) Keep screen styles (not print styles) + the same colour scheme as the live page
+    const usePrintStyles = !opts.keepWindowSize && !!opts.printStyles;
     await send(target, "Emulation.setEmulatedMedia", {
-      media: opts.printStyles ? "print" : "screen",
+      media: usePrintStyles ? "print" : "screen",
       features: [{ name: "prefers-color-scheme", value: isDark ? "dark" : "light" }]
     });
 
     // 3) Load lazy content by scrolling through the page
     const visibleOnly = opts.keepWindowSize && opts.capture === "visible";
-    if (opts.loadLazy && !visibleOnly) {
+    if (!visibleOnly) {
       await evalJs(`(async () => {
         const y0 = window.scrollY, step = window.innerHeight;
         const maxSteps = 40;
         let steps = 0;
         for (let y = 0; y < document.documentElement.scrollHeight && steps < maxSteps; y += step, steps++) {
-          window.scrollTo(0, y);
+          window.scrollTo({ top: y, behavior: "instant" });
           await new Promise(r => setTimeout(r, 120));
         }
-        window.scrollTo(0, y0);
+        window.scrollTo({ top: y0, behavior: "instant" });
         return true;
       })()`);
     }
@@ -68,6 +78,10 @@ async function convertTab(tabId, opts) {
         sy: Math.round(window.scrollY),
         fullH: Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)
       })`);
+
+      if (!dims || dims.w <= 0 || dims.vh <= 0) {
+        throw new Error("Couldn't measure page dimensions (window may be minimized or hidden).");
+      }
 
       const common = {
         landscape: false,
@@ -99,7 +113,11 @@ async function convertTab(tabId, opts) {
         // scale everything down proportionally instead of splitting it.
         const total = dims.fullH + 2;
         const s = Math.max(0.1, Math.min(1, (MAX_INCHES - 1) * 96 / total));
-        params = { ...common, paperWidth: (dims.w * s) / 96, paperHeight: (total * s) / 96, scale: s, pageRanges: "1" };
+        const paperHeight = (total * s) / 96;
+        if (paperHeight > MAX_INCHES) {
+          throw new Error("Page is too tall for a single PDF page. Please use \"Multiple pages\" instead.");
+        }
+        params = { ...common, paperWidth: (dims.w * s) / 96, paperHeight, scale: s, pageRanges: "1" };
       }
     } else {
       const paper = PAPER[opts.paper] || PAPER.A4;
@@ -125,8 +143,7 @@ async function convertTab(tabId, opts) {
 
     await chrome.downloads.download({
       url: "data:application/pdf;base64," + data,
-      filename: sanitize(tab.title) + ".pdf",
-      saveAs: !!opts.saveAs
+      filename: sanitize(tab.title) + ".pdf"
     });
   } finally {
     if (attached) {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Page to PDF",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "Convert the current page to a real PDF that keeps your window width.",
   "browser_specific_settings": {
     "gecko": { "id": "page-to-pdf@tkno", "strict_min_version": "115.0" }

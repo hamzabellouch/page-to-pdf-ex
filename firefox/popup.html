@@ -13,7 +13,7 @@
 
   <div class="seg" id="modeSeg" role="group" aria-label="Page mode">
     <button type="button" id="modeScreen" data-mode="screen" aria-pressed="true">As on screen</button>
-    <button type="button" id="modePaper" data-mode="paper" aria-pressed="false">Custom paper</button>
+    <button type="button" id="modePaper" data-mode="paper" aria-pressed="false">Custom</button>
   </div>
   <p id="modeHint" class="hint"></p>
 
@@ -36,8 +36,6 @@
     <label class="check"><input type="checkbox" id="headerFooter"> Header and footer (title, URL, page numbers)</label>
   </fieldset>
 
-  <label class="check" id="lazyRow"><input type="checkbox" id="loadLazy" checked> Load lazy content before converting</label>
-
   <div id="screenOptions">
     <label class="check opt"><input type="radio" name="capture" value="full" checked>
       <span>Full page<span class="sub">The whole page, top to bottom.</span></span>
@@ -55,7 +53,7 @@
     </label>
   </div>
 
-  <button id="go">Convert to PDF</button>
+  <button id="go">Save</button>
   <p id="status" role="status"></p>
 
   <script src="popup.js"></script>

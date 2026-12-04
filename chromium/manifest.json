@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Page to PDF",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "Convert the current page to a real PDF that keeps your window size and light/dark appearance.",
   "permissions": ["activeTab", "debugger", "downloads", "storage"],
   "action": {

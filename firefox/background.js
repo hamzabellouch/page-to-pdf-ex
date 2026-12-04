@@ -9,7 +9,11 @@ const PAPER_MM = {
 };
 
 function sanitize(name) {
-  const clean = (name || "page").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim().slice(0, 100);
+  const clean = (name || "page")
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_")
+    .trim()
+    .slice(0, 100)
+    .replace(/^[.\s]+|[.\s]+$/g, "");
   return clean || "page";
 }
 
@@ -20,10 +24,10 @@ async function measurePage(loadLazy) {
     const maxSteps = 40;
     let steps = 0;
     for (let y = 0; y < document.documentElement.scrollHeight && steps < maxSteps; y += step, steps++) {
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: "instant" });
       await new Promise(r => setTimeout(r, 120));
     }
-    window.scrollTo(0, y0);
+    window.scrollTo({ top: y0, behavior: "instant" });
   }
   return {
     vh: document.documentElement.clientHeight,
@@ -38,8 +42,9 @@ function applyVisibleClip() {
   const vh = document.documentElement.clientHeight, sy = Math.round(window.scrollY);
   const st = document.createElement("style");
   st.id = "__page_to_pdf_clip";
-  st.textContent = `html{height:${vh}px !important;overflow:hidden !important}` +
-                   `body{position:relative !important;top:${-sy}px !important}`;
+  st.textContent = `html,body{margin:0 !important;}` +
+                   `html{height:${vh}px !important;overflow:hidden !important;}` +
+                   `body{transform:translateY(${-sy}px) !important;}`;
   document.documentElement.appendChild(st);
 }
 function removeVisibleClip() {
@@ -57,7 +62,7 @@ async function convertTab(tabId, opts) {
     const res = await browser.scripting.executeScript({
       target: { tabId },
       func: measurePage,
-      args: [!!opts.loadLazy && !(opts.keepWindowSize && opts.capture === "visible")]
+      args: [!(opts.keepWindowSize && opts.capture === "visible")]
     });
     dims = res[0].result;
   } catch (e) {
@@ -69,7 +74,11 @@ async function convertTab(tabId, opts) {
 
   const visibleOnly = opts.keepWindowSize && opts.capture === "visible";
 
+  const MAX_INCHES = 200;
   if (opts.keepWindowSize) {
+    if (!dims || dims.w <= 0 || dims.vh <= 0) {
+      throw new Error("Couldn't measure page dimensions (window may be minimized or hidden).");
+    }
     const common = {
       ...base,
       paperSizeUnit: 0,                   // inches
@@ -89,8 +98,12 @@ async function convertTab(tabId, opts) {
     } else {
       // Whole page on ONE PDF page; very tall pages are scaled down proportionally.
       const total = dims.h + 2;
-      const s = Math.max(0.1, Math.min(1, 199 * 96 / total));
-      settings = { ...common, paperWidth: (dims.w * s) / 96, paperHeight: (total * s) / 96, scaling: s };
+      const s = Math.max(0.1, Math.min(1, (MAX_INCHES - 1) * 96 / total));
+      const paperHeight = (total * s) / 96;
+      if (paperHeight > MAX_INCHES) {
+        throw new Error("Page is too tall for a single PDF page. Please use \"Multiple pages\" instead.");
+      }
+      settings = { ...common, paperWidth: (dims.w * s) / 96, paperHeight, scaling: s };
     }
   } else {
     const [w, h] = PAPER_MM[opts.paper] || PAPER_MM.A4;
@@ -112,6 +125,10 @@ async function convertTab(tabId, opts) {
 
   let status;
   try {
+    const [activeTab] = await browser.tabs.query({ active: true, currentWindow: tab.windowId });
+    if (activeTab?.id !== tabId) {
+      await browser.tabs.update(tabId, { active: true });
+    }
     if (visibleOnly) {
       await browser.scripting.executeScript({ target: { tabId }, func: applyVisibleClip });
       await new Promise(r => setTimeout(r, 150));

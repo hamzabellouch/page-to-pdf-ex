@@ -1,4 +1,4 @@
-# OS generated files
+# Operating System Files
 Thumbs.db
 Thumbs.db:encryptable
 ehthumbs.db
@@ -12,16 +12,70 @@ $RECYCLE.BIN/
 .Spotlight-V100
 .Trashes
 
-# Editor & IDE files
-.vscode/
+# Editor & IDE Directories / Files
 .idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Environment Variables, Secrets & Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pkcs12
+*.pfx
+*.p12
+*.cer
+*.crt
+credentials.json
+token.json
+id_rsa*
+*.pub
+
+# Compressed archives & package releases
+*.crx
+*.xpi
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Node / Package manager (if ever used)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs & caches
+dist/
+build/
+out/
+.cache/
+tmp/
+temp/
+_metadata/
+
+# Log files
+*.log
+
+# AI / Assistant Scratchpads
+.system_generated/
+scratch/
+
+# Project-specific ignores
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-
-# Temporary files
 *.tmp
 *.bak
 test_*.png

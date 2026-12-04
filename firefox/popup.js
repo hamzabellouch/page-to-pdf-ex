@@ -1,7 +1,7 @@
-const IDS = ["paper", "scale", "landscape", "background", "headerFooter", "loadLazy"];
+const IDS = ["paper", "scale", "landscape", "background", "headerFooter"];
 const $ = id => document.getElementById(id);
 const DEFAULTS = { keepWindowSize: true, capture: "full", pageSplit: "single", paper: "A4", scale: 100, landscape: false, background: true,
-                   headerFooter: false, loadLazy: true };
+                   headerFooter: false };
 
 let mode = "screen";       // "screen" = keep window size & appearance, "paper" = custom paper settings
 let capture = "full";      // (screen mode) "full" = whole page, "visible" = only what's showing
@@ -34,20 +34,21 @@ function refresh() {
   $("screenOptions").hidden = mode !== "screen";
   $("fullPageSubOptions").hidden = mode !== "screen" || capture !== "full";
   $("modeHint").textContent = MODE_HINTS[mode];
-  // lazy loading only matters when we capture more than the visible area
-  $("lazyRow").hidden = mode === "screen" && capture === "visible";
 }
 
 (async function init() {
-  const saved = await browser.storage.local.get(DEFAULTS);
+  const saved = await browser.storage.local.get({
+    capture: DEFAULTS.capture,
+    pageSplit: DEFAULTS.pageSplit
+  });
   for (const id of IDS) {
     const el = $(id);
     if (el) {
-      if (el.type === "checkbox") el.checked = saved[id]; else el.value = saved[id];
+      if (el.type === "checkbox") el.checked = DEFAULTS[id]; else el.value = DEFAULTS[id];
     }
   }
   $("scaleOut").textContent = $("scale").value;
-  mode = saved.keepWindowSize ? "screen" : "paper";
+  mode = "screen";
   capture = saved.capture === "visible" ? "visible" : "full";
   pageSplit = saved.pageSplit === "multi" ? "multi" : "single";
   refresh();
@@ -69,7 +70,10 @@ $("go").addEventListener("click", async () => {
 
   try {
     const options = read();
-    await browser.storage.local.set(options);
+    await browser.storage.local.set({
+      capture: options.capture,
+      pageSplit: options.pageSplit
+    });
     const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id) throw new Error("No active tab found.");
     const res = await browser.runtime.sendMessage({ type: "convert", tabId: tab.id, options });
