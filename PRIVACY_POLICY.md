@@ -1,6 +1,6 @@
 # Privacy Policy - Page to PDF
 
-Last Updated: November 04, 2026
+Last Updated: November 04, 2027
 
 
 ### 0. Rule 0: Disclaimer on Modified Builds, External Packages & Unofficial Forks:
